@@ -10,3 +10,6 @@ __pycache__/
 *.bak
 .idea/
 .vscode/
+
+# Raw input for clean_dataset.py (27 MB, kept local)
+recipes_edited_fixed.csv

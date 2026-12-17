@@ -70,13 +70,8 @@ list — the ingredients from that recipe you did not list.
   and testing without downloading large assets.
 * **`recipes_final.csv` (about 27 MB, 13,501 recipes in the local copy)**: Full dataset (gitignored due to size).
 
-> ⚠️ **The preprocessing step is not currently reproducible.**
-> `clean_dataset.py` reads `recipes_edited.csv`, and that file is not in this
-> project. Running the script as-is will fail with a `FileNotFoundError`.
->
-> That makes the local `recipes_final.csv` the only copy — **back it up before
-> relying on this**, and restore the raw source (or commit it, if it is small
-> enough) so the pipeline can be run end to end again.
+* **`recipes_edited_fixed.csv` (about 27 MB, gitignored)**: The raw input that
+  `clean_dataset.py` reads to rebuild `recipes_final.csv`.
 
 ---
 

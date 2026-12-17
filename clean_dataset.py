@@ -6,10 +6,16 @@
 # maintenance remains straightforward.
 # =============================================================
 
+from pathlib import Path
+
 import pandas as pd
 
+BASE_DIR = Path(__file__).resolve().parent
+INPUT_PATH = BASE_DIR / "recipes_edited_fixed.csv"
+OUTPUT_PATH = BASE_DIR / "recipes_final.csv"
+
 # Load the original dataset
-recipes = pd.read_csv("recipes_edited.csv", encoding="utf-8")
+recipes = pd.read_csv(INPUT_PATH, encoding="utf-8")
 
 # Words that indicate meat or seafood
 non_vegan_words = [
@@ -58,7 +64,7 @@ def fix_category(row):
 recipes["Category"] = recipes.apply(fix_category, axis=1)
 
 # Save cleaned dataset
-recipes.to_csv("recipes_final.csv", index=False, encoding="utf-8")
+recipes.to_csv(OUTPUT_PATH, index=False, encoding="utf-8")
 
 print("Done!")
-print("Saved as recipes_final.csv")
+print(f"Saved as {OUTPUT_PATH.name}")
